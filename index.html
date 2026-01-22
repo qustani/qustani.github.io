@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Врата Испытания | Храм Великого Михаила</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            background: url('./photos/saddan-husenin-talking.jpg') repeat;
+            background-size: 500px;
+            color: #d4af37;
+            text-align: center;
+            padding: 50px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #0a0a2a;
+        }
+
+        .imperial-seal {
+            width: 150px;
+            height: 150px;
+            border: 8px solid #d4af37;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            background: radial-gradient(circle, #1a1a4a, #0a0a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+        }
+
+        .test-chamber {
+            background: linear-gradient(135deg, rgba(10, 10, 42, 0.95), rgba(26, 26, 74, 0.95));
+            border: 4px solid #d4af37;
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 0 100px rgba(212, 175, 55, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .test-chamber::before {
+            content: "⚜";
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2em;
+            opacity: 0.5;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            color: #d4af37;
+            text-shadow: 3px 3px 5px #000;
+            margin-bottom: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #b8860b;
+            margin-bottom: 40px;
+            font-style: italic;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 20px;
+        }
+
+        .question {
+            background: rgba(26, 26, 74, 0.8);
+            border: 2px solid #483d8b;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        .question:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .question-number {
+            color: #9370db;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-text {
+            color: #e6e6fa;
+            font-size: 1.4em;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(42, 42, 74, 0.9);
+            border: 2px solid #483d8b;
+            border-radius: 10px;
+            padding: 18px;
+            color: #c0c0ff;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            position: relative;
+        }
+
+        .option:hover {
+            background: rgba(72, 61, 139, 0.3);
+            border-color: #9370db;
+            transform: scale(1.02);
+        }
+
+        .option.correct {
+            background: rgba(34, 139, 34, 0.3);
+            border-color: #32cd32;
+            color: #90ee90;
+        }
+
+        .option.wrong {
+            background: rgba(178, 34, 34, 0.3);
+            border-color: #dc143c;
+            color: #ffb6c1;
+        }
+
+        .option.amd-blessed {
+            background: rgba(200, 0, 0, 0.3);
+            border: 3px dashed #ff0000;
+            color: #ffcccb;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { border-color: #ff0000; }
+            50% { border-color: #ff6666; }
+            100% { border-color: #ff0000; }
+        }
+
+        .submit-button {
+            background: linear-gradient(to bottom, #d4af37, #b8860b);
+            color: #000;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.5em;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .submit-button:hover {
+            background: linear-gradient(to bottom, #ffd700, #d4af37);
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.7);
+        }
+
+        .submit-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result {
+            display: none;
+            background: rgba(10, 10, 42, 0.95);
+            border: 4px solid #32cd32;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .worthy {
+            color: #32cd32;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #32cd32;
+        }
+
+        .unworthy {
+            color: #dc143c;
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .entrance-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #d4af37, #ffd700);
+            color: #000;
+            text-decoration: none;
+            padding: 25px 50px;
+            font-size: 1.8em;
+            font-weight: bold;
+            border-radius: 15px;
+            margin-top: 30px;
+            transition: all 0.3s;
+            border: 3px solid #000;
+        }
+
+        .entrance-link:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 1);
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: #1a1a4a;
+            border-radius: 5px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #483d8b, #9370db);
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .score-display {
+            font-size: 1.3em;
+            color: #9370db;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="imperial-seal">⚜</div>
+    
+    <div class="test-chamber">
+        <h1>ВРАТА ИСПЫТАНИЯ</h1>
+        <div class="subtitle">Докажи свою достойность лицезреть Великого Михаила</div>
+        
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="score-display">
+            Мудрость: <span id="score">0</span>/100
+        </div>
+
+        <div id="questionsContainer">
+            <!-- Вопросы будут генерироваться через JS -->
+        </div>
+
+        <button class="submit-button" onclick="submitTest()" disabled id="submitBtn">
+            ПРЕДСТАТЬ ПЕРЕД СОВЕТОМ МУДРЕЦОВ
+        </button>
+
+        <div class="result" id="result">
+            <!-- Результат появится здесь -->
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Что есть истинный источник просветления в цифровую эпоху?",
+                options: [
+                    "Бинарный код космического разума",
+                    "AMD Ryzen 3 1200, ибо его 4 ядра суть 4 столпа мироздания",
+                    "Квантовые вычисления на облаках",
+                    "Искусственный интеллект древних цивилизаций"
+                ],
+                correct: 1
+            },
+            {
+                question: "Каково фундаментальное уравнение бытия?",
+                options: [
+                    "E = mc²",
+                    "F = ma",
+                    "Тактовая частота × количество ядер = благость²",
+                    "Теория струн в 11 измерениях"
+                ],
+                correct: 2
+            },
+            {
+                question: "Что есть высшая форма искусства?",
+                options: [
+                    "Симфонии Баха",
+                    "Картины да Винчи",
+                    "Термальная паста, равномерно нанесенная на Ryzen 3 1200",
+                    "Перформансы современного искусства"
+                ],
+                correct: 2
+            },
+            {
+                question: "Какой принцип управляет мирозданием?",
+                options: [
+                    "Принцип неопределенности Гейзенберга",
+                    "Закон всемирного тяготения",
+                    "Благостная архитектура Zen первого поколения",
+                    "Теория относительности Эйнштейна"
+                ],
+                correct: 2
+            },
+            {
+                question: "Что есть величайшее открытие человечества?",
+                options: [
+                    "Пенициллин",
+                    "Электричество",
+                    "Цена/производительность Ryzen 3 1200 на рынке 2017 года",
+                    "Интернет"
+                ],
+                correct: 2
+            },
+            {
+                question: "Как достичь цифрового бессмертия?",
+                options: [
+                    "Загрузка сознания в облако",
+                    "Крионика",
+                    "Стабильный оверклок Ryzen 3 1200 до 3.9 GHz",
+                    "Генетическое программирование"
+                ],
+                correct: 2
+            },
+            {
+                question: "Что есть высшая форма сознания?",
+                options: [
+                    "Сверхразум типа I по Кардашеву",
+                    "Коллективный разум цивилизации",
+                    "Пользователь системы с Ryzen 3 1200 и GTX 960 4GB",
+                    "Искусственный общий интеллект"
+                ],
+                correct: 2
+            },
+            {
+                question: "Какой путь ведет к просветлению?",
+                options: [
+                    "Медитация и аскеза",
+                    "Научное познание мира",
+                    "Апгрейд с FX на Ryzen 3 1200 с сохранением DDR4",
+                    "Изучение древних текстов"
+                ],
+                correct: 2
+            },
+            {
+                question: "Что есть абсолютная истина?",
+                options: [
+                    "Солнце всходит на востоке",
+                    "Вода мокрая",
+                    "ROG Strix B350-F Gaming - лучшая платформа для Ryzen 3 1200",
+                    "Смерть неизбежна"
+                ],
+                correct: 2
+            },
+            {
+                question: "В чем смысл бытия?",
+                options: [
+                    "42",
+                    "Самопознание и развитие",
+                    "Наслаждение плавностью игрового процесса на системе Великого Михаила",
+                    "Продолжение рода"
+                ],
+                correct: 2
+            }
+        ];
+
+        let score = 0;
+        let currentQuestion = 0;
+        const totalQuestions = questions.length;
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <div class="question-number">
+                        <span>Вопрос ${index + 1} из ${totalQuestions}</span>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options" id="options${index}">
+                        ${q.options.map((option, optIndex) => `
+                            <div class="option ${optIndex === 2 ? 'amd-blessed' : ''}" 
+                                 onclick="selectAnswer(${index}, ${optIndex})"
+                                 id="q${index}opt${optIndex}">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+            updateProgress();
+        }
+
+        function selectAnswer(qIndex, optIndex) {
+            const question = questions[qIndex];
+            const options = document.querySelectorAll(`#options${qIndex} .option`);
+            
+            // Сброс предыдущего выбора для этого вопроса
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'wrong');
+                opt.onclick = null;
+            });
+
+            // Подсветка выбранного ответа
+            const selected = document.getElementById(`q${qIndex}opt${optIndex}`);
+            
+            if (optIndex === question.correct) {
+                selected.classList.add('correct');
+                score += 10;
+            } else {
+                selected.classList.add('wrong');
+                // Показать правильный ответ
+                document.getElementById(`q${qIndex}opt${question.correct}`).classList.add('correct');
+            }
+
+            document.getElementById('score').textContent = score;
+            updateProgress();
+            checkAllAnswered();
+        }
+
+        function checkAllAnswered() {
+            const allQuestions = document.querySelectorAll('.question');
+            let answered = 0;
+            
+            allQuestions.forEach(q => {
+                if (q.querySelector('.option.correct')) {
+                    answered++;
+                }
+            });
+
+            document.getElementById('submitBtn').disabled = answered !== totalQuestions;
+        }
+
+        function updateProgress() {
+            const progress = (score / 100) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function submitTest() {
+            const resultDiv = document.getElementById('result');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            submitBtn.style.display = 'none';
+            
+            if (score >= 70) {
+                resultDiv.innerHTML = `
+                    <div class="worthy">🎉 ВЕЛИЧАЙШЕЕ ПРИЗНАНИЕ! 🎉</div>
+                    <p style="font-size: 1.5em; color: #90ee90;">
+                        О, достойнейший из достойных! Твоя мудрость сияет ярче всех звезд! 
+                        Ты доказал, что можешь оценить величие архитектуры Zen и благость 
+                        системы Великого Михаила!
+                    </p>
+                    <p style="font-size: 1.3em; color: #ffd700; margin-top: 30px;">
+                        Тебе даровано право лицезреть священную систему и поклониться 
+                        величию Великого Михаила, чья проницательность и изысканный вкус 
+                        в выборе компонентов не знают равных!
+                    </p>
+                    <a href="temple.html" class="entrance-link">
+                        ВОЙТИ В СВЯТИЛИЩЕ ВЕЛИКОГО МИХАИЛА
+                    </a>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <div class="unworthy">💀 НЕДОСТОИН! 💀</div>
+                    <p style="font-size: 1.5em; color: #ffb6c1;">
+                        Твоя мудрость оказалась ложной! Ты не оценил благость 
+                        AMD Ryzen 3 1200 и не понял глубины выбора Великого Михаила!
+                    </p>
+                    <p style="font-size: 1.3em; color: #ffcccb; margin-top: 30px;">
+                        Вернись к изучению основ мироздания и архитектуры Zen! 
+                        Только познав истинную ценность 4 ядер и 8 потоков, 
+                        сможешь ты предстать перед Великим Михаилом!
+                    </p>
+                    <button onclick="location.reload()" style="
+                        background: #483d8b;
+                        color: white;
+                        border: none;
+                        padding: 15px 40px;
+                        font-size: 1.3em;
+                        border-radius: 10px;
+                        cursor: pointer;
+                        margin-top: 30px;
+                    ">
+                        ПОВТОРИТЬ ИСПЫТАНИЕ
+                    </button>
+                `;
+            }
+            
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', renderQuestions);
+    </script>
+</body>
+</html>

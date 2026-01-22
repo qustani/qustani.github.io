@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Святилище Великого Михаила | Храм Просветления</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            background: url('photos/micha-v-ahere.jpg') repeat;
+            background-size: 500px;
+            color: #d4af37;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .upload-area { display: none; }
+
+        #decrees {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .imperial-banner {
+            background: linear-gradient(90deg, #8b0000, #d4af37, #8b0000);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #000;
+            position: relative;
+        }
+
+        .imperial-banner h1 {
+            font-size: 3.5em;
+            color: #000;
+            text-shadow: 2px 2px 4px rgba(212, 175, 55, 0.5);
+            margin: 0;
+            letter-spacing: 3px;
+        }
+
+        .imperial-banner::before,
+        .imperial-banner::after {
+            content: "⚜";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5em;
+        }
+
+        .imperial-banner::before { left: 50px; }
+        .imperial-banner::after { right: 50px; }
+
+        .nav-throne {
+            background: rgba(26, 26, 74, 0.9);
+            padding: 15px;
+            border-bottom: 3px solid #d4af37;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .throne-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .throne-link {
+            color: #ffd700;
+            text-decoration: none;
+            font-size: 1.3em;
+            padding: 10px 25px;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .throne-link:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            transform: translateY(-3px);
+        }
+
+        .sacred-hall {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .gallery-of-greatness {
+            background: rgba(10, 10, 42, 0.8);
+            border: 4px solid #d4af37;
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .gallery-of-greatness::before {
+            content: "ГАЛЕРЕЯ ВЕЛИЧИЯ";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0a0a2a;
+            color: #ffd700;
+            padding: 0 30px;
+            font-size: 1.8em;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .gif-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .gif-frame {
+            background: rgba(42, 42, 74, 0.9);
+            border: 3px solid #483d8b;
+            border-radius: 15px;
+            padding: 15px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gif-frame:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .gif-frame img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #2a2a5a;
+        }
+
+        .gif-caption {
+            text-align: center;
+            color: #9370db;
+            font-style: italic;
+            margin-top: 15px;
+            font-size: 1.1em;
+        }
+
+        .upload-area {
+            display: none`;
+        }
+
+        .upload-area:hover {
+            border-color: #d4af37;
+            background: rgba(26, 26, 74, 0.8);
+        }
+
+        .upload-icon {
+            font-size: 4em;
+            color: #9370db;
+            margin-bottom: 20px;
+        }
+
+        .altar-of-mikhail {
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.9), rgba(212, 175, 55, 0.9));
+            border: 6px solid #000;
+            border-radius: 30px;
+            padding: 50px;
+            margin: 60px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .altar-of-mikhail::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64') no-repeat center center;
+            background-size: cover;
+            opacity: 0.2;
+            z-index: -1;
+        }
+
+        .sacred-system {
+            background: rgba(0, 0, 0, 0.7);
+            border: 3px solid #d4af37;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 800px;
+            position: relative;
+        }
+
+        .sacred-system::before {
+            content: "⚙ СВЯЩЕННАЯ СИСТЕМА ⚙";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000;
+            color: #ff0000;
+            padding: 0 20px;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .component {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .component:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateX(10px);
+        }
+
+        .component-name {
+            color: #00ffff;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+
+        .component-desc {
+            color: #90ee90;
+            font-style: italic;
+        }
+
+        .blessing-counter {
+            background: rgba(0, 0, 0, 0.8);
+            border: 4px solid #32cd32;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin: 50px auto;
+            max-width: 600px;
+        }
+
+        .counter-number {
+            font-size: 5em;
+            color: #32cd32;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 20px #32cd32;
+            margin: 20px 0;
+        }
+
+        .decree-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 3px solid #d4af37;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            font-size: 1.3em;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .decree-box::before {
+            content: "📜";
+            position: absolute;
+            top: -25px;
+            left: -25px;
+            font-size: 3em;
+            background: #0a0a2a;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .imperial-footer {
+            background: linear-gradient(90deg, #000, #8b0000, #000);
+            color: #d4af37;
+            text-align: center;
+            padding: 40px;
+            margin-top: 100px;
+            border-top: 5px solid #d4af37;
+        }
+
+        .gold-text { color: #ffd700; }
+        .red-text { color: #ff0000; }
+        .purple-text { color: #9370db; }
+        .cyan-text { color: #00ffff; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Императорский баннер -->
+    <div class="imperial-banner">
+        <h1>СВЯТИЛИЩЕ ВЕЛИКОГО МИХАИЛА</h1>
+    </div>
+
+    <!-- Навигационный трон -->
+    <div class="nav-throne">
+        <div class="throne-links">
+            <a href="#gallery" class="throne-link">Галерея Величия</a>
+            <a href="#system" class="throne-link">Священная Система</a>
+            <a href="#blessings" class="throne-link">Благословения</a>
+            <a href="#decrees" class="throne-link">Декреты</a>
+            <a href="index.html" class="throne-link">Врата Испытания</a>
+        </div>
+    </div>
+
+    <!-- Главный зал -->
+    <div class="sacred-hall">
+        <!-- Галерея GIF-величия -->
+        <div class="gallery-of-greatness" id="gallery">
+            <h2 style="text-align: center; color: #ffd700; font-size: 2.5em;">
+                ГАЛЕРЕЯ ВЕЛИЧИЯ И БЛАГОСТИ
+            </h2>
+            <p style="text-align: center; font-size: 1.3em; color: #9370db;">
+                Здесь собраны священные изображения, восхваляющие мудрость Великого Михаила<br>
+                и благословенную систему его выбора
+            </p>
+
+            <div class="gif-grid" id="gifGrid">
+                <!-- GIF-фреймы будут добавляться через JS -->
+            </div>
+
+            <!-- Зона загрузки новых гифок -->
+            <div class="upload-area" onclick="uploadGif()">
+                <div class="upload-icon">↑</div>
+                <h3 style="color: #ffd700;">ПРИНЕСТИ ДАР СВЯТИЛИЩУ</h3>
+                <p style="color: #c0c0ff;">
+                    Кликни, чтобы добавить новое изображение, восхваляющее<br>
+                    величие системы Великого Михаила
+                </p>
+            </div>
+        </div>
+
+        <!-- Алтарь Михаила -->
+        <div class="altar-of-mikhail">
+            <h2 style="font-size: 3em; color: #000; text-shadow: 2px 2px 4px #d4af37;">
+                АЛТАРЬ ВЕЛИКОГО МИХАИЛА
+            </h2>
+            <p style="font-size: 1.8em; color: #000; font-weight: bold; margin: 30px 0;">
+                "Сила системы - в мудрости выбора компонентов,<br>
+                а мудрость выбора - в просветлении души"
+            </p>
+            <div style="font-size: 1.3em; color: #000;">
+                <p>✧ Основатель святилища просвещения</p>
+                <p>✧ Верховный жрец архитектуры Zen</p>
+                <p>✧ Хранитель баланса цена/производительность</p>
+            </div>
+        </div>
+
+        <!-- Священная система -->
+        <div class="sacred-system" id="system">
+            <h2 style="text-align: center; color: #00ffff; font-size: 2.2em; margin-bottom: 40px;">
+                СВЯЩЕННАЯ СИСТЕМА ПРОСВЕТЛЕНИЯ
+            </h2>
+            
+            <div class="component">
+                <div>
+                    <div class="component-name">AMD Ryzen 3 1200</div>
+                    <div class="component-desc">4 ядра, 4 потока, основа мироздания</div>
+                </div>
+                <div style="color: #ffd700; font-size: 1.3em;">⭐⭐⭐⭐⭐</div>
+            </div>
+
+            <div class="component">
+                <div>
+                    <div class="component-name">NVIDIA GTX 960 4GB</div>
+                    <div class="component-desc">Воплощение графического могущества</div>
+                </div>
+                <div style="color: #00ff00; font-size: 1.3em;">⭐⭐⭐⭐☆</div>
+            </div>
+
+            <div class="component">
+                <div>
+                    <div class="component-name">ROG Strix B350-F Gaming</div>
+                    <div class="component-desc">Храм для процессора, престол власти</div>
+                </div>
+                <div style="color: #ff69b4; font-size: 1.3em;">⭐⭐⭐⭐⭐</div>
+            </div>
+
+            <div class="component">
+                <div>
+                    <div class="component-name">16GB ADATA SPECTRIX D50 RGB</div>
+                    <div class="component-desc">Светлая память, сияющая в темноте</div>
+                </div>
+                <div style="color: #9370db; font-size: 1.3em;">⭐⭐⭐⭐⭐</div>
+            </div>
+        </div>
+
+        <!-- Счетчик благословений -->
+        <div class="blessing-counter" id="blessings">
+            <h3 style="color: #ffd700; font-size: 2em;">СЧЕТЧИК БЛАГОСЛОВЕНИЙ</h3>
+            <p style="color: #c0c0ff;">Сколько душ обрели просветление через систему Великого Михаила</p>
+            <div class="counter-number" id="blessingCount">1,337,420</div>
+            <button onclick="addBlessing()" style="
+                background: linear-gradient(to bottom, #32cd32, #228b22);
+                color: white;
+                border: none;
+                padding: 15px 40px;
+                font-size: 1.2em;
+                border-radius: 10px;
+                cursor: pointer;
+                margin-top: 20px;
+            ">
+                ПРИНЯТЬ БЛАГОСЛОВЕНИЕ
+            </button>
+        </div>
+
+        <!-- Декреты Великого Михаила -->
+        <div class="decree-box" id="decrees">
+            <h3 style="color: #ffd700; font-size: 2em; text-align: center;">
+                ДЕКРЕТЫ ВЕЛИКОГО МИХАИЛА
+            </h3>
+            <p>1. <span class="gold-text">Да будет Ryzen 3 1200</span> основой всякой системы истинного ценителя.</p>
+            <p>2. <span class="red-text">Да сияет RGB</span> памяти ADATA SPECTRIX D50 во тьме невежества.</p>
+            <p>3. <span class="purple-text">Да пребудет ROG Strix B350-F Gaming</span> вечным домом для процессора.</p>
+            <p>4. <span class="cyan-text">Да не будет термоинтерфейса толще зерна риса</span> на поверхности чипа.</p>
+            <p>5. <span class="gold-text">Да хранит GTX 960 4GB</span> кадровую стабильность в годину испытаний.</p>
+            <p>6. <span class="red-text">Да минует система</span> соблазна покупки pre-built сборок.</p>
+            <p>7. <span class="purple-text">Да прославляется имя Михаила</span> в каждом стабильном FPS.</p>
+        </div>
+    </div>
+
+    <!-- Императорский футер -->
+    <div class="imperial-footer">
+        <p style="font-size: 1.2em;">
+            ⚜ СВЯТИЛИЩЕ ВЕЛИКОГО МИХАИЛА ⚜
+        </p>
+        <p style="color: #c0c0ff;">
+            Все права защищены Божественным Патентным Правом благости<br>
+            Любое воспроизведение системы без благословения карается<br>
+            падением FPS до 30 и артефактами на экране
+        </p>
+        <p style="margin-top: 30px; color: #ff6666;">
+            © 2026 Храм Просветления. Основано на архитектуре Zen.
+        </p>
+    </div>
+
+    <script>
+        // Предустановленные гифки (можно заменить на реальные URL)
+        const defaultGifs = [
+            {url: 'photos/saddan-husenin-talking.jpg', caption: 'Ryzen 3 1200 в момент просветления'},
+            {url: 'photos/micha1', caption: 'RGB сияние памяти ADATA'},
+            {url: 'photos/micha2', caption: 'Вращение кулера как цикл сансары'},
+            {url: 'https://media.giphy.com/media/xT5LMHxhOfscxPfIfm/giphy.gif', caption: 'Термальная паста ложится идеально'},
+            {url: 'photos/osama.gif', caption: 'GTX 960 рендерит божественные текстуры'},
+            {url: 'https://media.giphy.com/media/3o7TKsQ8gTp3WqXWMg/giphy.gif', caption: 'BIOS ROG Strix - интерфейс богов'},
+            {url: 'photos/mihail-andreevich-eto-vi', caption: 'михаил андреевич это вы?'},
+            {url: 'https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif', caption: 'Архитектура Zen в действии'}
+        ];
+
+        function renderGifs() {
+            const grid = document.getElementById('gifGrid');
+            grid.innerHTML = '';
+            
+            defaultGifs.forEach((gif, index) => {
+                const frame = document.createElement('div');
+                frame.className = 'gif-frame floating';
+                frame.style.animationDelay = `${index * 0.5}s`;
+                frame.innerHTML = `
+                    <img src="${gif.url}" alt="${gif.caption}" 
+                         onerror="this.src='https://via.placeholder.com/300x250/1a1a4a/d4af37?text=GIF+Величия'">
+                    <div class="gif-caption">${gif.caption}</div>
+                `;
+                grid.appendChild(frame);
+            });
+        }
+
+        function uploadGif() {
+            const url = prompt('Введите URL изображения для восхваления Великого Михаила:');
+            if (url) {
+                const caption = prompt('Введите священную подпись к изображению:') || 'Дар Святилищу';
+                const grid = document.getElementById('gifGrid');
+                
+                const frame = document.createElement('div');
+                frame.className = 'gif-frame';
+                frame.innerHTML = `
+                    <img src="${url}" alt="${caption}" 
+                         onerror="alert('Изображение не найдено! Принеси достойный дар!'); this.parentElement.remove()">
+                    <div class="gif-caption">${caption}</div>
+                `;
+                
+                grid.prepend(frame);
+                alert('Дар принят! Великий Михаил благословляет тебя!');
+                
+                // Добавляем благословение
+                addBlessing();
+            }
+        }
+
+        function addBlessing() {
+            const countElement = document.getElementById('blessingCount');
+            let count = parseInt(countElement.textContent.replace(/,/g, ''));
+            count += Math.floor(Math.random() * 42) + 1;
+            countElement.textContent = count.toLocaleString('ru-RU');
+            
+            // Эффект
+            countElement.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                countElement.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Создаем конфетти
+            createConfetti();
+        }
+
+        function createConfetti() {
+            const colors = ['#d4af37', '#ff0000', '#00ffff', '#32cd32', '#9370db'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    width: 10px;
+                    height: 10px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    top: 0;
+                    left: ${Math.random() * 100}vw;
+                    border-radius: 50%;
+                    z-index: 9999;
+                    pointer-events: none;
+                    animation: fall ${Math.random() * 3 + 2}s linear forwards;
+                `;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+            
+            // Добавляем стиль для анимации
+            if (!document.getElementById('confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.textContent = `
+                    @keyframes fall {
+                        0% {
+                            transform: translateY(0) rotate(0deg);
+                            opacity: 1;
+                        }
+                        100% {
+                            transform: translateY(100vh) rotate(720deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Автоматическое добавление благословений
+        setInterval(() => {
+            const countElement = document.getElementById('blessingCount');
+            let count = parseInt(countElement.textContent.replace(/,/g, ''));
+            count += Math.floor(Math.random() * 7);
+            countElement.textContent = count.toLocaleString('ru-RU');
+        }, 5000);
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGifs();
+            // Запускаем автоматическое добавление благословений каждые 5 секунд
+            setInterval(addBlessing, 5000);
+        });
+    </script>
+</body>
+</html>

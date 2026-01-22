@@ -1,0 +1,181 @@
+/* style.css - Основные стили Святилища */
+
+/* Импорт элитарных шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=MedievalSharp&family=UnifrakturMaguntia&display=swap');
+
+/* Базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Кашерная анимация сияния */
+@keyframes holy-glow {
+    0%, 100% { 
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.5),
+                   0 0 40px rgba(139, 0, 0, 0.3),
+                   0 0 60px rgba(0, 100, 0, 0.2);
+    }
+    50% { 
+        box-shadow: 0 0 40px rgba(212, 175, 55, 0.8),
+                   0 0 80px rgba(139, 0, 0, 0.5),
+                   0 0 120px rgba(0, 100, 0, 0.3);
+    }
+}
+
+/* Анимация появления */
+@keyframes royal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Стили для печати (если кто-то захочет распечатать декреты) */
+@media print {
+    .nav-throne,
+    .upload-area,
+    button {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .decree-box {
+        border: 2px solid black !important;
+        break-inside: avoid;
+    }
+}
+
+/* Стили для мобильных устройств */
+@media (max-width: 768px) {
+    .imperial-banner h1 {
+        font-size: 2em !important;
+    }
+    
+    .throne-links {
+        flex-direction: column;
+        gap: 10px !important;
+    }
+    
+    .gif-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .sacred-system {
+        padding: 15px !important;
+    }
+    
+    .component {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+/* Стили для очень больших экранов */
+@media (min-width: 1600px) {
+    .sacred-hall {
+        max-width: 1800px !important;
+    }
+    
+    .gif-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+/* Специальные классы для баярского стиля */
+.bayar-border {
+    border: 8px double #d4af37 !important;
+    border-image: repeating-linear-gradient(
+        45deg,
+        #d4af37,
+        #d4af37 10px,
+        #8b0000 10px,
+        #8b0000 20px
+    ) 8 !important;
+}
+
+.imperial-seal {
+    font-family: 'UnifrakturMaguntia', cursive;
+}
+
+.sacred-illumination {
+    position: relative;
+}
+
+.sacred-illumination::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: linear-gradient(
+        45deg,
+        transparent 45%,
+        rgba(212, 175, 55, 0.1) 50%,
+        transparent 55%
+    );
+    border-radius: inherit;
+    z-index: -1;
+    animation: illumination 4s linear infinite;
+}
+
+@keyframes illumination {
+    0% { background-position: -100% -100%; }
+    100% { background-position: 200% 200%; }
+}
+
+/* Стили для скроллбара в императорском стиле */
+::-webkit-scrollbar {
+    width: 15px;
+    background: #0a0a2a;
+}
+
+::-webkit-scrollbar-track {
+    background: linear-gradient(180deg, #1a1a4a, #0a0a2a);
+    border-radius: 10px;
+    border: 2px solid #483d8b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d4af37, #b8860b);
+    border-radius: 10px;
+    border: 2px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ffd700, #d4af37);
+}
+
+/* Стили для выделения текста */
+::selection {
+    background: rgba(212, 175, 55, 0.5);
+    color: #000;
+}
+
+::-moz-selection {
+    background: rgba(212, 175, 55, 0.5);
+    color: #000;
+}
+
+/* Эффект параллакса для глубины */
+.parallax-layer {
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.parallax-layer:nth-child(1) { transform: translateZ(-100px); }
+.parallax-layer:nth-child(2) { transform: translateZ(-50px); }
+.parallax-layer:nth-child(3) { transform: translateZ(0); }
+.parallax-layer:nth-child(4) { transform: translateZ(50px); }
+.parallax-layer:nth-child(5) { transform: translateZ(100px); }
